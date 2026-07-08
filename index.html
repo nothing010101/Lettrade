@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>$LETRADE — Let The People Trade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0a;
+    --fg:#f5f4ef;
+    --green:#00c805;
+    --green-dim:#068a2e;
+    --red:#ff3b30;
+    --grey:#3a3a3a;
+    --grey-light:#8a8a85;
+    --border:3px solid var(--fg);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--fg);
+    font-family:'JetBrains Mono',monospace;
+    overflow-x:hidden;
+  }
+  .display{font-family:'Archivo Black',sans-serif;text-transform:uppercase;letter-spacing:-0.02em;}
+  a{color:inherit;}
+
+  /* ===== TICKER ===== */
+  .ticker-wrap{
+    border-bottom:var(--border);
+    background:var(--green);
+    color:#0a0a0a;
+    overflow:hidden;
+    white-space:nowrap;
+    padding:8px 0;
+  }
+  .ticker{
+    display:inline-block;
+    font-weight:800;
+    font-size:0.85rem;
+    letter-spacing:0.05em;
+    animation:scroll 22s linear infinite;
+  }
+  @keyframes scroll{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-50%);}
+  }
+
+  /* ===== NAV ===== */
+  nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 5vw;
+    border-bottom:var(--border);
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .logo{font-size:1.4rem;letter-spacing:0.02em;}
+  .logo span{color:var(--green);}
+  .chain-badge{
+    border:2px solid var(--green);
+    color:var(--green);
+    padding:4px 10px;
+    font-size:0.7rem;
+    font-weight:700;
+    letter-spacing:0.08em;
+  }
+  .nav-links{display:flex;gap:22px;font-size:0.8rem;font-weight:500;}
+  .nav-links a{text-decoration:none;border-bottom:2px solid transparent;transition:border-color .15s;}
+  .nav-links a:hover{border-color:var(--green);}
+
+  /* ===== HERO ===== */
+  .hero{
+    padding:9vw 5vw 6vw;
+    border-bottom:var(--border);
+    position:relative;
+  }
+  .hero-tag{
+    display:inline-block;
+    font-size:0.75rem;
+    font-weight:700;
+    color:var(--grey-light);
+    letter-spacing:0.15em;
+    margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem,8vw,6.2rem);
+    line-height:0.92;
+    position:relative;
+    display:inline-block;
+  }
+  .stamp{
+    position:absolute;
+    border:5px solid var(--red);
+    color:var(--red);
+    font-family:'Archivo Black',sans-serif;
+    text-transform:uppercase;
+    padding:6px 18px;
+    font-size:clamp(1rem,2.4vw,1.7rem);
+    transform:rotate(-9deg);
+    top:14%;
+    right:-4%;
+    letter-spacing:0.05em;
+    background:rgba(10,10,10,0.85);
+    animation:stampIn .5s cubic-bezier(.2,1.4,.4,1) .6s both;
+  }
+  @keyframes stampIn{
+    0%{transform:rotate(-9deg) scale(3);opacity:0;}
+    100%{transform:rotate(-9deg) scale(1);opacity:1;}
+  }
+  .hero-sub{
+    max-width:640px;
+    margin-top:34px;
+    font-size:1.05rem;
+    line-height:1.6;
+    color:#d8d7d0;
+  }
+  .hero-sub strong{color:var(--green);}
+  .hero-ctas{
+    display:flex;
+    gap:16px;
+    margin-top:40px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'JetBrains Mono',monospace;
+    font-weight:700;
+    font-size:0.85rem;
+    letter-spacing:0.04em;
+    padding:16px 28px;
+    border:var(--border);
+    background:transparent;
+    color:var(--fg);
+    text-decoration:none;
+    cursor:pointer;
+    transition:transform .12s;
+  }
+  .btn:hover{transform:translate(-2px,-2px);}
+  .btn-primary{background:var(--green);color:#0a0a0a;border-color:var(--green);}
+
+  /* ===== DENIED / BUY INTERACTIVE MOMENT ===== */
+  .rh-panel{
+    padding:6vw 5vw;
+    border-bottom:var(--border);
+  }
+  .rh-panel-label{
+    font-size:0.75rem;
+    color:var(--grey-light);
+    letter-spacing:0.15em;
+    margin-bottom:10px;
+  }
+  .rh-panel h2{
+    font-size:clamp(1.6rem,4vw,2.6rem);
+    max-width:820px;
+    margin-bottom:36px;
+  }
+  .rh-mock{
+    max-width:460px;
+    border:var(--border);
+    background:#111;
+  }
+  .rh-mock-top{
+    display:flex;
+    justify-content:space-between;
+    padding:14px 18px;
+    border-bottom:2px solid var(--grey);
+    font-size:0.75rem;
+    color:var(--grey-light);
+  }
+  .rh-mock-body{padding:26px 18px;}
+  .rh-ticker-name{font-size:1.6rem;font-weight:700;}
+  .rh-ticker-sym{color:var(--grey-light);font-size:0.85rem;margin-bottom:20px;}
+  #rhBuyBtn{
+    width:100%;
+    padding:18px;
+    font-family:'JetBrains Mono',monospace;
+    font-weight:800;
+    font-size:1rem;
+    letter-spacing:0.04em;
+    border:none;
+    cursor:pointer;
+    background:var(--grey);
+    color:#8a8a85;
+    transition:background .25s, color .25s;
+  }
+  #rhBuyBtn.enabled{
+    background:var(--green);
+    color:#0a0a0a;
+    animation:glitch .3s steps(2,end) 2;
+  }
+  @keyframes glitch{
+    0%{transform:translate(0,0);}
+    25%{transform:translate(-2px,1px);}
+    50%{transform:translate(2px,-1px);}
+    75%{transform:translate(-1px,0);}
+    100%{transform:translate(0,0);}
+  }
+  #rhMsg{
+    margin-top:14px;
+    font-size:0.78rem;
+    color:var(--grey-light);
+    line-height:1.5;
+    min-height:40px;
+  }
+  #rhMsg.live{color:var(--green);}
+
+  /* ===== LORE ===== */
+  .lore{
+    padding:6vw 5vw;
+    border-bottom:var(--border);
+    display:grid;
+    grid-template-columns:1fr 2fr;
+    gap:40px;
+  }
+  .lore-label{font-size:0.75rem;color:var(--grey-light);letter-spacing:0.15em;}
+  .lore-body p{
+    font-size:1rem;
+    line-height:1.75;
+    margin-bottom:20px;
+    max-width:680px;
+    color:#d8d7d0;
+  }
+  .lore-body strong{color:var(--fg);}
+  @media(max-width:780px){.lore{grid-template-columns:1fr;}}
+
+  /* ===== LAUNCH DETAILS ===== */
+  .launch{
+    padding:6vw 5vw;
+    border-bottom:var(--border);
+  }
+  .launch h2{font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:40px;}
+  .launch-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:2px;
+    background:var(--fg);
+    border:var(--border);
+  }
+  .launch-cell{
+    background:var(--bg);
+    padding:26px 22px;
+  }
+  .launch-cell .k{font-size:0.7rem;color:var(--grey-light);letter-spacing:0.1em;margin-bottom:10px;}
+  .launch-cell .v{font-size:1.15rem;font-weight:700;}
+  .launch-cell .v.green{color:var(--green);}
+
+  .block-explainer{
+    margin-top:40px;
+    border:2px solid var(--green);
+    padding:28px 26px;
+    background:#0d130d;
+  }
+  .block-explainer-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    margin-bottom:26px;
+    flex-wrap:wrap;
+  }
+  .block-explainer-head .k{
+    font-size:0.75rem;
+    color:var(--green);
+    letter-spacing:0.12em;
+    font-weight:700;
+  }
+  .status-badge{
+    font-size:0.72rem;
+    font-weight:800;
+    letter-spacing:0.08em;
+    padding:6px 14px;
+    border:2px solid var(--red);
+    color:var(--red);
+    transition:all .3s;
+  }
+  .status-badge.restricted{
+    animation:pulseBadge 1.4s ease-in-out infinite;
+  }
+  .status-badge.lifted{
+    border-color:var(--green);
+    color:var(--green);
+    animation:none;
+  }
+  @keyframes pulseBadge{
+    0%,100%{opacity:1;}
+    50%{opacity:0.45;}
+  }
+
+  .block-rail-wrap{margin-bottom:36px;}
+  .block-rail{
+    display:flex;
+    gap:3px;
+    height:26px;
+    margin-bottom:10px;
+  }
+  .rail-tick{
+    flex:1;
+    background:var(--grey);
+    transition:background .15s;
+  }
+  .rail-tick.filled{background:var(--red);}
+  .rail-tick.filled.done{background:var(--green);}
+  .block-rail-labels{
+    display:flex;
+    justify-content:space-between;
+    font-size:0.72rem;
+    color:var(--grey-light);
+    letter-spacing:0.06em;
+  }
+  #capLabel{transition:color .3s;}
+  #capLabel.lifted{color:var(--green);text-decoration:line-through;}
+  .block-steps{
+    display:flex;
+    align-items:stretch;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .block-step{
+    flex:1 1 190px;
+    border:2px solid var(--grey);
+    padding:16px 16px 18px;
+    transition:border-color .3s, background .3s;
+  }
+  .block-step.active-step{
+    border-color:var(--red);
+    background:rgba(255,59,48,0.06);
+  }
+  .block-step.active-step.lifted{
+    border-color:var(--green);
+    background:rgba(0,200,5,0.06);
+  }
+  .step-n{
+    font-family:'Archivo Black',sans-serif;
+    font-size:1.5rem;
+    color:var(--grey-light);
+    margin-bottom:8px;
+  }
+  .step-t{
+    font-size:0.78rem;
+    font-weight:700;
+    letter-spacing:0.03em;
+    margin-bottom:10px;
+    color:var(--fg);
+  }
+  .step-d{
+    font-size:0.78rem;
+    line-height:1.55;
+    color:#c9c8c2;
+  }
+  .step-arrow{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--green);
+    font-size:1.4rem;
+    flex:0 0 auto;
+  }
+  @media(max-width:820px){
+    .step-arrow{transform:rotate(90deg);width:100%;}
+  }
+  .cd-note{font-size:0.75rem;color:var(--grey-light);margin-top:22px;line-height:1.6;}
+
+  /* ===== FOOTER ===== */
+  footer{padding:5vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;}
+  .footer-links{display:flex;gap:20px;font-size:0.8rem;flex-wrap:wrap;}
+  .footer-links a{text-decoration:none;border-bottom:2px solid var(--grey);padding-bottom:2px;}
+  .footer-links a:hover{border-color:var(--green);}
+  .disclaimer{font-size:0.7rem;color:var(--grey-light);max-width:480px;line-height:1.6;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="ticker-wrap">
+    <div class="ticker">
+      $LETRADE &nbsp;•&nbsp; LET THE PEOPLE TRADE &nbsp;•&nbsp; NO BUY BUTTON GREYS OUT HERE &nbsp;•&nbsp; ROBINHOOD CHAIN &nbsp;•&nbsp; COMING SOON ON NOXA.FI &nbsp;•&nbsp;
+      $LETRADE &nbsp;•&nbsp; LET THE PEOPLE TRADE &nbsp;•&nbsp; NO BUY BUTTON GREYS OUT HERE &nbsp;•&nbsp; ROBINHOOD CHAIN &nbsp;•&nbsp; COMING SOON ON NOXA.FI &nbsp;•&nbsp;
+    </div>
+  </div>
+
+  <nav>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <span class="logo display">$<span>LETRADE</span></span>
+      <span class="chain-badge">ROBINHOOD CHAIN</span>
+    </div>
+    <div class="nav-links">
+      <a href="#lore">THE STORY</a>
+      <a href="#launch">LAUNCH</a>
+      <a href="https://x.com/RobinhoodApp/status/712708069369782272" target="_blank" rel="noopener">THE TWEET ↗</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <span class="hero-tag">// APRIL 2016 — A PROMISE WAS MADE</span>
+    <h1 class="display">
+      LET THE<br>PEOPLE TRADE
+      <span class="stamp">DENIED — 2021</span>
+    </h1>
+    <p class="hero-sub">
+      Robinhood promised freedom. Then the people started winning, and the buy button turned grey.
+      <strong>$LETRADE</strong> is what happens when that irony gets tokenized and put back on-chain —
+      where no clearinghouse, no risk desk, and no CEO can pause the chart.
+    </p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="https://fun.noxa.fi" target="_blank" rel="noopener">VIEW ON NOXA.FI ↗</a>
+      <a class="btn" href="#launch">LAUNCH DETAILS</a>
+    </div>
+  </section>
+
+  <section class="rh-panel">
+    <div class="rh-panel-label">// TRY IT YOURSELF</div>
+    <h2>This is what "restricted to position closing only" looked like. Click buy.</h2>
+
+    <div class="rh-mock">
+      <div class="rh-mock-top">
+        <span>ROBINHOOD</span>
+        <span>JAN 28, 2021</span>
+      </div>
+      <div class="rh-mock-body">
+        <div class="rh-ticker-name">$GME</div>
+        <div class="rh-ticker-sym">GAMESTOP CORP</div>
+        <button id="rhBuyBtn" onclick="flipButton()">BUY — DISABLED</button>
+        <div id="rhMsg">Transactions restricted to position closing only. Margin requirements raised. We're doing this to protect the firm.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lore" id="lore">
+    <div class="lore-label">// THE STORY</div>
+    <div class="lore-body">
+      <p>In 2016, Robinhood tweeted a promise: <strong>freedom for the retail trader.</strong> No gatekeepers. No suits deciding who gets to play.</p>
+      <p>Five years later, retail traders actually started winning — the GameStop squeeze, the whole WallStreetBets saga. The moment the people started winning, the trading got shut off. Buy button greyed out. Sellers only.</p>
+      <p>The old tweet came back to haunt them. Lawmakers on opposite ends of the political spectrum agreed on exactly one thing that week: the emperor had no clothes. Crypto Twitter piled on hardest of all, because this was the failure mode they'd been warning about the whole time — a centralized platform can freeze you the second it's inconvenient for them. Access isn't a right. It's a permission. And permissions get revoked.</p>
+      <p><strong>$LETRADE exists because no app can grey out a buy button that lives on-chain.</strong> No blog post about "restricting transactions." No apology tour. Just a chain that doesn't care who's winning.</p>
+    </div>
+  </section>
+
+  <section class="launch" id="launch">
+    <h2 class="display">LAUNCH DETAILS</h2>
+    <div class="launch-grid">
+      <div class="launch-cell">
+        <div class="k">CHAIN</div>
+        <div class="v green">ROBINHOOD CHAIN</div>
+      </div>
+      <div class="launch-cell">
+        <div class="k">LAUNCHPAD</div>
+        <div class="v">NOXA.FI / FUN.NOXA.FI</div>
+      </div>
+      <div class="launch-cell">
+        <div class="k">TOTAL SUPPLY</div>
+        <div class="v">1,000,000,000 $LETRADE</div>
+      </div>
+      <div class="launch-cell">
+        <div class="k">MAX BUY</div>
+        <div class="v">20M / WALLET</div>
+      </div>
+      <div class="launch-cell">
+        <div class="k">CONTRACT</div>
+        <div class="v">TBA AT LAUNCH</div>
+      </div>
+    </div>
+
+    <div class="block-explainer">
+      <div class="block-explainer-head">
+        <span class="k">HOW THE 366-BLOCK RESTRICTION WORKS</span>
+        <span id="statusBadge" class="status-badge restricted">● RESTRICTED</span>
+      </div>
+
+      <div class="block-rail-wrap">
+        <div class="block-rail" id="blockRail"></div>
+        <div class="block-rail-labels">
+          <span>BLOCK <span id="blockCount">000</span> / 366</span>
+          <span id="capLabel">CAP: 20M / WALLET</span>
+        </div>
+      </div>
+
+      <div class="block-steps">
+        <div class="block-step" id="step1">
+          <div class="step-n">01</div>
+          <div class="step-t">TOKEN GOES LIVE</div>
+          <div class="step-d">$LETRADE launches on the noxa.fi bonding curve. Block counter starts at zero.</div>
+        </div>
+        <div class="block-step active-step" id="step2">
+          <div class="step-n">02</div>
+          <div class="step-t">366-BLOCK ANTI-WHALE WINDOW</div>
+          <div class="step-d">Out of a <strong>1B total supply</strong>, every wallet is capped at <strong>20M $LETRADE</strong> (2% of supply) for the first ~366 blocks. Nobody — no whale, no bot, no dev wallet — can sweep the curve at launch price.</div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="block-step" id="step3">
+          <div class="step-n">03</div>
+          <div class="step-t">RESTRICTION LIFTS AUTOMATICALLY</div>
+          <div class="step-d">Once block 366 is reached, the smart contract removes the wallet cap on its own. No admin key, no team vote — just code doing what it says.</div>
+        </div>
+        <div class="block-step" id="step4">
+          <div class="step-n">04</div>
+          <div class="step-t">OPEN TRADING</div>
+          <div class="step-d">After that, buy as much as you want. The only ceiling left is how much liquidity is sitting in the curve.</div>
+        </div>
+      </div>
+      <p class="cd-note">
+        ↑ Illustrative simulation, not live chain data. Actual restriction length depends on Robinhood Chain's real block time, not a wall-clock timer. This is a standard anti-snipe mechanism on bonding-curve launchpads (same family as pump.fun-style launches), not something unique to $LETRADE.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-links">
+      <a href="https://x.com/RobinhoodApp/status/712708069369782272" target="_blank" rel="noopener">ORIGINAL TWEET ↗</a>
+      <a href="https://x.com/i/status/2074778064509370457" target="_blank" rel="noopener">OUR THREAD ↗</a>
+      <a href="https://fun.noxa.fi" target="_blank" rel="noopener">NOXA.FI ↗</a>
+    </div>
+    <p class="disclaimer">
+      $LETRADE is a satirical meme coin with no utility, no roadmap, and no promises. Not affiliated with Robinhood Markets Inc.
+      This is not financial advice. Meme coins are extremely high risk — do your own research and never buy more than you can lose completely.
+    </p>
+  </footer>
+
+<script>
+  function flipButton(){
+    const btn = document.getElementById('rhBuyBtn');
+    const msg = document.getElementById('rhMsg');
+    if(btn.classList.contains('enabled')) return;
+    btn.classList.add('enabled');
+    btn.textContent = 'BUY $LETRADE →';
+    btn.onclick = function(){ window.open('https://fun.noxa.fi','_blank'); };
+    msg.classList.add('live');
+    msg.textContent = 'Restriction lifted. This buy button is on Robinhood Chain — nobody can grey it out again.';
+  }
+
+  // Illustrative block-restriction simulation (not live chain data)
+  (function(){
+    const TOTAL_BLOCKS = 366;
+    const TICKS = 61; // visual resolution of the rail
+    const rail = document.getElementById('blockRail');
+    const countEl = document.getElementById('blockCount');
+    const badge = document.getElementById('statusBadge');
+    const capLabel = document.getElementById('capLabel');
+    const step2 = document.getElementById('step2');
+
+    for(let i=0;i<TICKS;i++){
+      const t = document.createElement('div');
+      t.className = 'rail-tick';
+      rail.appendChild(t);
+    }
+    const ticks = rail.querySelectorAll('.rail-tick');
+
+    let block = 0;
+    const speed = 45; // ms per simulated block
+
+    function setLifted(isLifted){
+      if(isLifted){
+        badge.textContent = '● LIFTED';
+        badge.classList.remove('restricted');
+        badge.classList.add('lifted');
+        capLabel.classList.add('lifted');
+        step2.classList.add('lifted');
+      } else {
+        badge.textContent = '● RESTRICTED';
+        badge.classList.add('restricted');
+        badge.classList.remove('lifted');
+        capLabel.classList.remove('lifted');
+        step2.classList.remove('lifted');
+      }
+    }
+
+    function tick(){
+      block += Math.ceil(TOTAL_BLOCKS / TICKS);
+      if(block > TOTAL_BLOCKS) block = TOTAL_BLOCKS;
+      countEl.textContent = String(block).padStart(3,'0');
+
+      const filledCount = Math.round((block / TOTAL_BLOCKS) * TICKS);
+      ticks.forEach((tk, idx) => {
+        if(idx < filledCount){
+          tk.classList.add('filled');
+          if(block >= TOTAL_BLOCKS) tk.classList.add('done');
+        }
+      });
+
+      if(block >= TOTAL_BLOCKS){
+        setLifted(true);
+        setTimeout(reset, 2200);
+        return;
+      }
+      setTimeout(tick, speed);
+    }
+
+    function reset(){
+      block = 0;
+      countEl.textContent = '000';
+      ticks.forEach(tk => tk.classList.remove('filled','done'));
+      setLifted(false);
+      setTimeout(tick, 400);
+    }
+
+    tick();
+  })();
+</script>
+</body>
+</html>
