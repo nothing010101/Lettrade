@@ -472,15 +472,15 @@
 
     <div class="block-explainer">
       <div class="block-explainer-head">
-        <span class="k">HOW GRADUATION TO UNISWAP WORKS</span>
-        <span id="statusBadge" class="status-badge restricted">● ON CURVE</span>
+        <span class="k">WHY THIS BUY BUTTON CAN'T BE FROZEN</span>
+        <span id="statusBadge" class="status-badge restricted">● UNSTOPPABLE</span>
       </div>
 
       <div class="block-rail-wrap">
         <div class="block-rail" id="blockRail"></div>
         <div class="block-rail-labels">
-          <span>MCAP $<span id="blockCount">2.8K</span> / $69K</span>
-          <span id="capLabel">STATUS: BONDING CURVE</span>
+          <span>FREEZE ATTEMPTS BLOCKED: <span id="blockCount">000</span></span>
+          <span id="capLabel">PAUSE FUNCTION: DOES NOT EXIST</span>
         </div>
       </div>
 
@@ -488,27 +488,27 @@
         <div class="block-step" id="step1">
           <div class="step-n">01</div>
           <div class="step-t">TOKEN GOES LIVE ON APE.STORE</div>
-          <div class="step-d">$LETRADE launches on the ape.store bonding curve on Robinhood Chain. No presale, no team allocation — price starts around $3K market cap.</div>
+          <div class="step-d">$LETRADE launches permissionlessly on Robinhood Chain. No presale, no team allocation, no approval needed from anyone.</div>
         </div>
         <div class="block-step active-step" id="step2">
           <div class="step-n">02</div>
-          <div class="step-t">EVERY BUY PUSHES THE CURVE</div>
-          <div class="step-d">There's no wallet cap, no permission gate — just math. Every buy moves the price up the curve toward the <strong>$69K graduation mark</strong>. Nobody can pause it, freeze it, or grey out the button.</div>
+          <div class="step-t">THERE IS NO PAUSE BUTTON</div>
+          <div class="step-d">Not "we promise not to freeze it." The contract simply <strong>has no function</strong> that can halt trading, block a wallet, or grey out a buy button. Nothing to abuse, because there's nothing there.</div>
         </div>
         <div class="step-arrow">→</div>
         <div class="block-step" id="step3">
           <div class="step-n">03</div>
-          <div class="step-t">GRADUATION IS AUTOMATIC</div>
-          <div class="step-d">Once the curve hits $69K, the contract auto-creates the Uniswap liquidity pool, burns the LP, and renounces itself — in the same transaction. No admin key, no team vote.</div>
+          <div class="step-t">LIQUIDITY LOCKS ITSELF</div>
+          <div class="step-d">As the token grows, liquidity graduates onto a public DEX permanently — no team wallet, no admin key, nobody left holding a switch.</div>
         </div>
         <div class="block-step" id="step4">
           <div class="step-n">04</div>
-          <div class="step-t">FREE ON UNISWAP, FOREVER</div>
-          <div class="step-d">From there $LETRADE trades on Uniswap like any other token — open market, un-ruggable liquidity, and no app on earth that can grey out the buy button.</div>
+          <div class="step-t">OPEN. FOREVER.</div>
+          <div class="step-d">No compliance department. No maintenance window. No morning where access just... disappears.</div>
         </div>
       </div>
       <p class="cd-note">
-        ↑ Illustrative simulation, not live chain data. Graduation threshold and mechanics follow ape.store's standard bonding-curve model (~$69K market cap trigger), not something unique to $LETRADE.
+        ↑ Illustrative. $LETRADE is satire, not a technical audit — always verify any launchpad's actual contract mechanics yourself before trading.
       </p>
     </div>
   </section>
@@ -537,15 +537,11 @@
     msg.textContent = 'Restriction lifted. This buy button is on Robinhood Chain — nobody can grey it out again.';
   }
 
-  // Illustrative bonding-curve graduation simulation (not live chain data)
+  // Illustrative "freeze attempts blocked" simulation (not real data)
   (function(){
-    const START_MCAP = 2800;
-    const GRAD_MCAP = 69000;
     const TICKS = 61; // visual resolution of the rail
     const rail = document.getElementById('blockRail');
     const countEl = document.getElementById('blockCount');
-    const badge = document.getElementById('statusBadge');
-    const capLabel = document.getElementById('capLabel');
     const step2 = document.getElementById('step2');
 
     for(let i=0;i<TICKS;i++){
@@ -555,61 +551,24 @@
     }
     const ticks = rail.querySelectorAll('.rail-tick');
 
-    let mcap = START_MCAP;
-    const speed = 45; // ms per simulated tick
-
-    function fmt(n){
-      if(n >= 1000) return (n/1000).toFixed(1) + 'K';
-      return String(Math.round(n));
-    }
-
-    function setLifted(isGraduated){
-      if(isGraduated){
-        badge.textContent = '● GRADUATED';
-        badge.classList.remove('restricted');
-        badge.classList.add('lifted');
-        capLabel.textContent = 'STATUS: LIVE ON UNISWAP';
-        capLabel.classList.add('lifted');
-        step2.classList.add('lifted');
-      } else {
-        badge.textContent = '● ON CURVE';
-        badge.classList.add('restricted');
-        badge.classList.remove('lifted');
-        capLabel.textContent = 'STATUS: BONDING CURVE';
-        capLabel.classList.remove('lifted');
-        step2.classList.remove('lifted');
-      }
-    }
+    let count = 0;
+    let cursor = 0;
+    const speed = 90; // ms per tick
 
     function tick(){
-      mcap += Math.ceil((GRAD_MCAP - START_MCAP) / TICKS);
-      if(mcap > GRAD_MCAP) mcap = GRAD_MCAP;
-      countEl.textContent = fmt(mcap);
+      count += 1;
+      countEl.textContent = String(count).padStart(3,'0');
 
-      const filledCount = Math.round(((mcap - START_MCAP) / (GRAD_MCAP - START_MCAP)) * TICKS);
-      ticks.forEach((tk, idx) => {
-        if(idx < filledCount){
-          tk.classList.add('filled');
-          if(mcap >= GRAD_MCAP) tk.classList.add('done');
-        }
-      });
+      ticks[cursor].classList.add('filled', 'done');
+      cursor = (cursor + 1) % TICKS;
+      // keep a rolling "scan" effect instead of ever fully resetting
+      const clearAt = (cursor + Math.floor(TICKS * 0.6)) % TICKS;
+      ticks[clearAt].classList.remove('filled', 'done');
 
-      if(mcap >= GRAD_MCAP){
-        setLifted(true);
-        setTimeout(reset, 2200);
-        return;
-      }
       setTimeout(tick, speed);
     }
 
-    function reset(){
-      mcap = START_MCAP;
-      countEl.textContent = fmt(mcap);
-      ticks.forEach(tk => tk.classList.remove('filled','done'));
-      setLifted(false);
-      setTimeout(tick, 400);
-    }
-
+    step2.classList.add('active-step');
     tick();
   })();
 </script>
