@@ -247,6 +247,31 @@
   .launch-cell .k{font-size:0.7rem;color:var(--grey-light);letter-spacing:0.1em;margin-bottom:10px;}
   .launch-cell .v{font-size:1.15rem;font-weight:700;}
   .launch-cell .v.green{color:var(--green);}
+  .launch-cell.contract-cell{grid-column:1 / -1;}
+  .ca-row{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .ca-row span{
+    word-break:break-all;
+    overflow-wrap:anywhere;
+    font-size:clamp(0.85rem,2.6vw,1.15rem);
+    flex:1 1 auto;
+    min-width:0;
+  }
+  .ca-row button{
+    flex:0 0 auto;
+    background:transparent;
+    border:1px solid var(--fg);
+    color:var(--fg);
+    padding:6px 10px;
+    font-size:1rem;
+    cursor:pointer;
+    line-height:1;
+  }
+  .ca-row button:hover{background:var(--fg);color:var(--bg);}
 
   .block-explainer{
     margin-top:40px;
@@ -461,7 +486,7 @@
         <div class="k">TEAM SUPPLY</div>
         <div class="v">0% ALLOCATION</div>
       </div>
-      <div class="launch-cell">
+      <div class="launch-cell contract-cell">
         <div class="k">CONTRACT</div>
         <div class="v ca-row">
           <span id="caText" title="0x0148263699232dc65eb19f6b98156c6085b8de79">0x0148263699232dc65eb19f6b98156c6085b8de79</span>
