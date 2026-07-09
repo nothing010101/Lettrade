@@ -472,43 +472,43 @@
 
     <div class="block-explainer">
       <div class="block-explainer-head">
-        <span class="k">HOW THE 366-BLOCK RESTRICTION WORKS</span>
-        <span id="statusBadge" class="status-badge restricted">● RESTRICTED</span>
+        <span class="k">HOW GRADUATION TO UNISWAP WORKS</span>
+        <span id="statusBadge" class="status-badge restricted">● ON CURVE</span>
       </div>
 
       <div class="block-rail-wrap">
         <div class="block-rail" id="blockRail"></div>
         <div class="block-rail-labels">
-          <span>BLOCK <span id="blockCount">000</span> / 366</span>
-          <span id="capLabel">CAP: 20M / WALLET</span>
+          <span>MCAP $<span id="blockCount">2.8K</span> / $69K</span>
+          <span id="capLabel">STATUS: BONDING CURVE</span>
         </div>
       </div>
 
       <div class="block-steps">
         <div class="block-step" id="step1">
           <div class="step-n">01</div>
-          <div class="step-t">TOKEN GOES LIVE</div>
-          <div class="step-d">$LETRADE launches on the noxa.fi bonding curve. Block counter starts at zero.</div>
+          <div class="step-t">TOKEN GOES LIVE ON APE.STORE</div>
+          <div class="step-d">$LETRADE launches on the ape.store bonding curve on Robinhood Chain. No presale, no team allocation — price starts around $3K market cap.</div>
         </div>
         <div class="block-step active-step" id="step2">
           <div class="step-n">02</div>
-          <div class="step-t">366-BLOCK ANTI-WHALE WINDOW</div>
-          <div class="step-d">Out of a <strong>1B total supply</strong>, every wallet is capped at <strong>20M $LETRADE</strong> (2% of supply) for the first ~366 blocks. Nobody — no whale, no bot, no dev wallet — can sweep the curve at launch price.</div>
+          <div class="step-t">EVERY BUY PUSHES THE CURVE</div>
+          <div class="step-d">There's no wallet cap, no permission gate — just math. Every buy moves the price up the curve toward the <strong>$69K graduation mark</strong>. Nobody can pause it, freeze it, or grey out the button.</div>
         </div>
         <div class="step-arrow">→</div>
         <div class="block-step" id="step3">
           <div class="step-n">03</div>
-          <div class="step-t">RESTRICTION LIFTS AUTOMATICALLY</div>
-          <div class="step-d">Once block 366 is reached, the smart contract removes the wallet cap on its own. No admin key, no team vote — just code doing what it says.</div>
+          <div class="step-t">GRADUATION IS AUTOMATIC</div>
+          <div class="step-d">Once the curve hits $69K, the contract auto-creates the Uniswap liquidity pool, burns the LP, and renounces itself — in the same transaction. No admin key, no team vote.</div>
         </div>
         <div class="block-step" id="step4">
           <div class="step-n">04</div>
-          <div class="step-t">OPEN TRADING</div>
-          <div class="step-d">After that, buy as much as you want. The only ceiling left is how much liquidity is sitting in the curve.</div>
+          <div class="step-t">FREE ON UNISWAP, FOREVER</div>
+          <div class="step-d">From there $LETRADE trades on Uniswap like any other token — open market, un-ruggable liquidity, and no app on earth that can grey out the buy button.</div>
         </div>
       </div>
       <p class="cd-note">
-        ↑ Illustrative simulation, not live chain data. Actual restriction length depends on Robinhood Chain's real block time, not a wall-clock timer. This is a standard anti-snipe mechanism on bonding-curve launchpads (same family as pump.fun-style launches), not something unique to $LETRADE.
+        ↑ Illustrative simulation, not live chain data. Graduation threshold and mechanics follow ape.store's standard bonding-curve model (~$69K market cap trigger), not something unique to $LETRADE.
       </p>
     </div>
   </section>
@@ -517,7 +517,7 @@
     <div class="footer-links">
       <a href="https://x.com/RobinhoodApp/status/712708069369782272" target="_blank" rel="noopener">ORIGINAL TWEET ↗</a>
       <a href="https://x.com/i/status/2074778064509370457" target="_blank" rel="noopener">OUR THREAD ↗</a>
-      <a href="https://fun.noxa.fi" target="_blank" rel="noopener">NOXA.FI ↗</a>
+      <a href="https://ape.store" target="_blank" rel="noopener">APE.STORE ↗</a>
     </div>
     <p class="disclaimer">
       $LETRADE is a satirical meme coin with no utility, no roadmap, and no promises. Not affiliated with Robinhood Markets Inc.
@@ -532,14 +532,15 @@
     if(btn.classList.contains('enabled')) return;
     btn.classList.add('enabled');
     btn.textContent = 'BUY $LETRADE →';
-    btn.onclick = function(){ window.open('https://fun.noxa.fi','_blank'); };
+    btn.onclick = function(){ window.open('https://ape.store','_blank'); };
     msg.classList.add('live');
     msg.textContent = 'Restriction lifted. This buy button is on Robinhood Chain — nobody can grey it out again.';
   }
 
-  // Illustrative block-restriction simulation (not live chain data)
+  // Illustrative bonding-curve graduation simulation (not live chain data)
   (function(){
-    const TOTAL_BLOCKS = 366;
+    const START_MCAP = 2800;
+    const GRAD_MCAP = 69000;
     const TICKS = 61; // visual resolution of the rail
     const rail = document.getElementById('blockRail');
     const countEl = document.getElementById('blockCount');
@@ -554,39 +555,46 @@
     }
     const ticks = rail.querySelectorAll('.rail-tick');
 
-    let block = 0;
-    const speed = 45; // ms per simulated block
+    let mcap = START_MCAP;
+    const speed = 45; // ms per simulated tick
 
-    function setLifted(isLifted){
-      if(isLifted){
-        badge.textContent = '● LIFTED';
+    function fmt(n){
+      if(n >= 1000) return (n/1000).toFixed(1) + 'K';
+      return String(Math.round(n));
+    }
+
+    function setLifted(isGraduated){
+      if(isGraduated){
+        badge.textContent = '● GRADUATED';
         badge.classList.remove('restricted');
         badge.classList.add('lifted');
+        capLabel.textContent = 'STATUS: LIVE ON UNISWAP';
         capLabel.classList.add('lifted');
         step2.classList.add('lifted');
       } else {
-        badge.textContent = '● RESTRICTED';
+        badge.textContent = '● ON CURVE';
         badge.classList.add('restricted');
         badge.classList.remove('lifted');
+        capLabel.textContent = 'STATUS: BONDING CURVE';
         capLabel.classList.remove('lifted');
         step2.classList.remove('lifted');
       }
     }
 
     function tick(){
-      block += Math.ceil(TOTAL_BLOCKS / TICKS);
-      if(block > TOTAL_BLOCKS) block = TOTAL_BLOCKS;
-      countEl.textContent = String(block).padStart(3,'0');
+      mcap += Math.ceil((GRAD_MCAP - START_MCAP) / TICKS);
+      if(mcap > GRAD_MCAP) mcap = GRAD_MCAP;
+      countEl.textContent = fmt(mcap);
 
-      const filledCount = Math.round((block / TOTAL_BLOCKS) * TICKS);
+      const filledCount = Math.round(((mcap - START_MCAP) / (GRAD_MCAP - START_MCAP)) * TICKS);
       ticks.forEach((tk, idx) => {
         if(idx < filledCount){
           tk.classList.add('filled');
-          if(block >= TOTAL_BLOCKS) tk.classList.add('done');
+          if(mcap >= GRAD_MCAP) tk.classList.add('done');
         }
       });
 
-      if(block >= TOTAL_BLOCKS){
+      if(mcap >= GRAD_MCAP){
         setLifted(true);
         setTimeout(reset, 2200);
         return;
@@ -595,8 +603,8 @@
     }
 
     function reset(){
-      block = 0;
-      countEl.textContent = '000';
+      mcap = START_MCAP;
+      countEl.textContent = fmt(mcap);
       ticks.forEach(tk => tk.classList.remove('filled','done'));
       setLifted(false);
       setTimeout(tick, 400);
